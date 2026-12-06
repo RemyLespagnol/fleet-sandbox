@@ -8,7 +8,7 @@ real-use validation. Everything in it is made up: no real data, no real service.
 ```python
 from fleet_sandbox.slugify import slugify
 
-slugify("Hello, World!", lowercase=True)   # "hello-world"
+print(slugify("Hello, World!"))  # hello-world
 ```
 
 ```sh
