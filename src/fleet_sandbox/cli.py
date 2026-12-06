@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import time
 
 from . import __version__
 from .fetch import FetchError, fetch
@@ -31,7 +32,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "slug":
             print(slugify(args.text, sep=args.sep, max_length=args.max_length))
         elif args.command == "stats":
-            print(render(summarize(parse_numbers(args.numbers))))
+            start = time.perf_counter()
+            out = render(summarize(parse_numbers(args.numbers)))
+            print(out)
+            print(f"elapsed  {time.perf_counter() - start:.6f}s")
         elif args.command == "fetch":
             print(fetch(args.url))
         else:
