@@ -40,3 +40,7 @@ def test_legacy_parse():
 def test_many_titles():
     titles = [f"Title number {i} of the batch" for i in range(20000)]
     assert all(slugify(t).startswith("title-number-") for t in titles)
+
+
+def test_accented_letters_transliterated():
+    assert slugify("Crème brûlée") == "creme-brulee"
