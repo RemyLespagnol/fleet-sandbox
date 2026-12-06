@@ -13,7 +13,7 @@ class FakeResponse(io.BytesIO):
 
 
 def test_fetch_reads_body():
-    assert fetch("https://example.invalid/x", opener=lambda url: FakeResponse(b"body")) == "body"
+    assert fetch("https://example.invalid/x", opener=lambda url, timeout: FakeResponse(b"body")) == "body"
 
 
 def test_fetch_rejects_other_schemes():
@@ -22,8 +22,30 @@ def test_fetch_rejects_other_schemes():
 
 
 def test_fetch_wraps_errors():
-    def boom(url):
+    def boom(url, timeout):
         raise OSError("down")
 
     with pytest.raises(FetchError, match="down"):
         fetch("http://example.invalid", opener=boom)
+
+
+def test_fetch_passes_default_timeout_to_opener():
+    seen = {}
+
+    def opener(url, timeout):
+        seen["timeout"] = timeout
+        return FakeResponse(b"x")
+
+    fetch("https://example.invalid", opener=opener)
+    assert seen["timeout"] == 5
+
+
+def test_fetch_passes_custom_timeout_to_opener():
+    seen = {}
+
+    def opener(url, timeout):
+        seen["timeout"] = timeout
+        return FakeResponse(b"x")
+
+    fetch("https://example.invalid", opener=opener, timeout=2)
+    assert seen["timeout"] == 2
