@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from fleet_sandbox.cli import main
@@ -13,6 +15,12 @@ def test_cli_slug(capsys):
 def test_cli_stats(capsys):
     assert main(["stats", "1", "2", "3"]) == 0
     assert "mean    2" in capsys.readouterr().out
+
+
+def test_cli_stats_elapsed(capsys):
+    assert main(["stats", "1", "2", "3"]) == 0
+    last = capsys.readouterr().out.rstrip("\n").splitlines()[-1]
+    assert re.fullmatch(r"elapsed  \d+(\.\d+)?s", last)
 
 
 def test_cli_bad_number(capsys):
