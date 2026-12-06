@@ -16,6 +16,18 @@ fleet-sandbox slug "Hello, World!"
 fleet-sandbox stats 3 1 4 1 5
 ```
 
+Output of the stats command:
+
+```text
+count   5
+mean    2.8
+median  3
+stdev   1.78885
+minimum 1
+maximum 5
+distinct 4
+```
+
 ## Development
 
 ```sh
