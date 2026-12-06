@@ -12,6 +12,7 @@ class Summary:
     stdev: float
     minimum: float
     maximum: float
+    distinct: int
 
 
 def median(values: list[float]) -> float:
@@ -40,11 +41,12 @@ def summarize(values: list[float]) -> Summary:
         stdev=stdev(values),
         minimum=min(values),
         maximum=max(values),
+        distinct=len(set(values)),
     )
 
 
 def render(summary: Summary) -> str:
     return "\n".join(
         f"{name:<7} {getattr(summary, name):g}"
-        for name in ("count", "mean", "median", "stdev", "minimum", "maximum")
+        for name in ("count", "mean", "median", "stdev", "minimum", "maximum", "distinct")
     )

@@ -12,7 +12,9 @@ def test_cli_slug(capsys):
 
 def test_cli_stats(capsys):
     assert main(["stats", "1", "2", "3"]) == 0
-    assert "mean    2" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "mean    2" in out
+    assert "distinct 3" in out.splitlines()
 
 
 def test_cli_bad_number(capsys):

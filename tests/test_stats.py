@@ -27,3 +27,9 @@ def test_summarize_and_render():
 def test_summarize_empty():
     with pytest.raises(ValueError):
         summarize([])
+
+
+def test_distinct_rendered():
+    s = summarize([1, 2, 2, 3, 3, 3])
+    assert s.distinct == 3
+    assert render(s).splitlines()[-1] == "distinct 3"
